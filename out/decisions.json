@@ -1,0 +1,405 @@
+{
+  "kept": [
+    "Klara and the Sun",
+    "Project Hail Mary",
+    "The Thursday Murder Club",
+    "The Song of Achilles",
+    "The Housemaid"
+  ],
+  "overrode_scorer": "Changed one book: The Seven Husbands of Evelyn Hugo was returned because the last patron reported pages falling out and the condition is poor, and The Housemaid was kept instead for excellent condition and strong lifetime borrowing.",
+  "fallback_to_scorer": false,
+  "decision_errors": [],
+  "data_issues": [
+    "row 3: missing title, excluded from ranking, email needs review",
+    "row 3: missing isbn",
+    "row 3: missing year",
+    "row 8: no rating, using prior",
+    "14 of 20 rows: every lifetime borrow was last month, so lifetime adds little beyond demand"
+  ],
+  "cost": {
+    "by_task": {
+      "decide": {
+        "calls": 1,
+        "tokens_in": 3050,
+        "tokens_out": 1525,
+        "cost_usd": 0.061
+      },
+      "email": {
+        "calls": 16,
+        "tokens_in": 5739,
+        "tokens_out": 1907,
+        "cost_usd": 0.012886
+      },
+      "critic": {
+        "calls": 16,
+        "tokens_in": 7447,
+        "tokens_out": 201,
+        "cost_usd": 0.00649
+      }
+    },
+    "total_usd": 0.080376
+  },
+  "books": [
+    {
+      "id": 1,
+      "title": "The Seven Husbands of Evelyn Hugo",
+      "author": "Taylor Jenkins Reid",
+      "owner": "Heather",
+      "decision": "drop",
+      "rank": 4,
+      "reason": "Returned because the last patron reported pages falling out and the book is in poor condition.",
+      "scores": {
+        "score": 0.7,
+        "demand": 1.0,
+        "rating": 0.6,
+        "condition": 0.1,
+        "lifetime": 1.0
+      },
+      "email": "emails/heather-the-seven-husbands-of-evelyn-hugo.md",
+      "email_status": "ready",
+      "email_problems": []
+    },
+    {
+      "id": 2,
+      "title": "Klara and the Sun",
+      "author": "Kazuo Ishiguro",
+      "owner": "Mary",
+      "decision": "keep",
+      "rank": 1,
+      "reason": "Kept for very strong recent borrowing, high patron rating, and very good condition.",
+      "scores": {
+        "score": 0.8421,
+        "demand": 1.0,
+        "rating": 0.725,
+        "condition": 0.8,
+        "lifetime": 0.6462
+      }
+    },
+    {
+      "id": 3,
+      "title": "",
+      "author": "Neil Gaiman",
+      "owner": "Rachel",
+      "decision": "drop",
+      "rank": null,
+      "reason": "some of its details are missing from our records, so it could not be included in this month's review",
+      "scores": null,
+      "email": "emails/rachel-your-neil-gaiman-book.md",
+      "email_status": "needs_review",
+      "email_problems": [
+        "source record has no title"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Educated",
+      "author": "Tara Westover",
+      "owner": "Kenneth",
+      "decision": "drop",
+      "rank": 7,
+      "reason": "Returned because recent borrowing and lifetime borrowing put it behind the kept books.",
+      "scores": {
+        "score": 0.6056,
+        "demand": 0.4,
+        "rating": 0.72,
+        "condition": 0.95,
+        "lifetime": 0.3962
+      },
+      "email": "emails/kenneth-educated.md",
+      "email_status": "ready",
+      "email_problems": []
+    },
+    {
+      "id": 5,
+      "title": "The Silent Patient",
+      "author": "Alex Michaelides",
+      "owner": "Darcy",
+      "decision": "drop",
+      "rank": 15,
+      "reason": "Returned because recent borrowing put it behind the kept books.",
+      "scores": {
+        "score": 0.398,
+        "demand": 0.0,
+        "rating": 0.6385,
+        "condition": 0.6,
+        "lifetime": 0.8649
+      },
+      "email": "emails/darcy-the-silent-patient.md",
+      "email_status": "ready",
+      "email_problems": []
+    },
+    {
+      "id": 6,
+      "title": "Project Hail Mary",
+      "author": "Andy Weir",
+      "owner": "Linda",
+      "decision": "keep",
+      "rank": 2,
+      "reason": "Kept for strong recent borrowing, the highest patron rating in the group, and very good condition.",
+      "scores": {
+        "score": 0.778,
+        "demand": 0.8,
+        "rating": 0.8,
+        "condition": 0.8,
+        "lifetime": 0.5805
+      }
+    },
+    {
+      "id": 7,
+      "title": "The Midnight Library",
+      "author": "Matt Haig",
+      "owner": "James",
+      "decision": "drop",
+      "rank": 10,
+      "reason": "Returned because recent borrowing, patron rating, and lifetime borrowing put it behind the kept books.",
+      "scores": {
+        "score": 0.5276,
+        "demand": 0.4,
+        "rating": 0.46,
+        "condition": 0.95,
+        "lifetime": 0.3962
+      },
+      "email": "emails/james-the-midnight-library.md",
+      "email_status": "ready",
+      "email_problems": []
+    },
+    {
+      "id": 8,
+      "title": "Circe",
+      "author": "Madeline Miller",
+      "owner": "Jessica",
+      "decision": "drop",
+      "rank": 17,
+      "reason": "Returned because recent borrowing and lifetime borrowing put it behind the kept books.",
+      "scores": {
+        "score": 0.34,
+        "demand": 0.0,
+        "rating": 0.6,
+        "condition": 0.8,
+        "lifetime": 0.0
+      },
+      "email": "emails/jessica-circe.md",
+      "email_status": "ready",
+      "email_problems": []
+    },
+    {
+      "id": 9,
+      "title": "Atomic Habits",
+      "author": "James Clear",
+      "owner": "Andrew",
+      "decision": "drop",
+      "rank": 9,
+      "reason": "Returned because patron rating, condition, and lifetime borrowing put it behind the kept books.",
+      "scores": {
+        "score": 0.5338,
+        "demand": 0.8,
+        "rating": 0.2857,
+        "condition": 0.35,
+        "lifetime": 0.5805
+      },
+      "email": "emails/andrew-atomic-habits.md",
+      "email_status": "ready",
+      "email_problems": []
+    },
+    {
+      "id": 10,
+      "title": "The Song of Achilles",
+      "author": "Madeline Miller",
+      "owner": "Brandon",
+      "decision": "keep",
+      "rank": 5,
+      "reason": "Kept for solid recent borrowing, fine condition, and a strong patron rating.",
+      "scores": {
+        "score": 0.6825,
+        "demand": 0.6,
+        "rating": 0.675,
+        "condition": 0.95,
+        "lifetime": 0.5
+      }
+    },
+    {
+      "id": 11,
+      "title": "Becoming",
+      "author": "Michelle Obama",
+      "owner": "Eric",
+      "decision": "drop",
+      "rank": 14,
+      "reason": "Returned because recent borrowing, condition, and lifetime borrowing put it behind the kept books.",
+      "scores": {
+        "score": 0.4616,
+        "demand": 0.4,
+        "rating": 0.64,
+        "condition": 0.35,
+        "lifetime": 0.3962
+      },
+      "email": "emails/eric-becoming.md",
+      "email_status": "ready",
+      "email_problems": []
+    },
+    {
+      "id": 12,
+      "title": "The Seven Moons of Maali Almeida",
+      "author": "Shehan Karunatilaka",
+      "owner": "Kathleen",
+      "decision": "drop",
+      "rank": 12,
+      "reason": "Returned because recent borrowing, patron rating, and lifetime borrowing put it behind the kept books.",
+      "scores": {
+        "score": 0.4756,
+        "demand": 0.4,
+        "rating": 0.52,
+        "condition": 0.6,
+        "lifetime": 0.3962
+      },
+      "email": "emails/kathleen-the-seven-moons-of-maali-almeida.md",
+      "email_status": "ready",
+      "email_problems": []
+    },
+    {
+      "id": 13,
+      "title": "Where the Crawdads Sing",
+      "author": "Delia Owens",
+      "owner": "Jane",
+      "decision": "drop",
+      "rank": 19,
+      "reason": "Returned because recent borrowing, patron rating, condition, and lifetime borrowing put it behind the kept books.",
+      "scores": {
+        "score": 0.2937,
+        "demand": 0.2,
+        "rating": 0.5625,
+        "condition": 0.1,
+        "lifetime": 0.25
+      },
+      "email": "emails/jane-where-the-crawdads-sing.md",
+      "email_status": "ready",
+      "email_problems": []
+    },
+    {
+      "id": 14,
+      "title": "The Invisible Man",
+      "author": "H.G. Wells",
+      "owner": "Presley",
+      "decision": "drop",
+      "rank": 11,
+      "reason": "Returned because recent borrowing, patron rating, condition, and lifetime borrowing put it behind the kept books.",
+      "scores": {
+        "score": 0.525,
+        "demand": 0.6,
+        "rating": 0.55,
+        "condition": 0.35,
+        "lifetime": 0.5
+      },
+      "email": "emails/presley-the-invisible-man.md",
+      "email_status": "ready",
+      "email_problems": []
+    },
+    {
+      "id": 15,
+      "title": "Dune",
+      "author": "Frank Herbert",
+      "owner": "Will",
+      "decision": "drop",
+      "rank": 8,
+      "reason": "Returned because recent borrowing and lifetime borrowing put it behind the kept books.",
+      "scores": {
+        "score": 0.5696,
+        "demand": 0.4,
+        "rating": 0.6,
+        "condition": 0.95,
+        "lifetime": 0.3962
+      },
+      "email": "emails/will-dune.md",
+      "email_status": "ready",
+      "email_problems": []
+    },
+    {
+      "id": 16,
+      "title": "The Housemaid",
+      "author": "Freida McFadden",
+      "owner": "Sarah",
+      "decision": "keep",
+      "rank": 6,
+      "reason": "Kept for excellent condition and strong lifetime borrowing despite lighter recent borrowing.",
+      "scores": {
+        "score": 0.6205,
+        "demand": 0.4,
+        "rating": 0.56,
+        "condition": 1.0,
+        "lifetime": 0.9251
+      }
+    },
+    {
+      "id": 17,
+      "title": "Normal People",
+      "author": "Sally Rooney",
+      "owner": "Michael",
+      "decision": "drop",
+      "rank": 13,
+      "reason": "Returned because recent borrowing and patron rating put it behind the kept books.",
+      "scores": {
+        "score": 0.4702,
+        "demand": 0.4,
+        "rating": 0.4,
+        "condition": 0.6,
+        "lifetime": 0.7018
+      },
+      "email": "emails/michael-normal-people.md",
+      "email_status": "ready",
+      "email_problems": []
+    },
+    {
+      "id": 18,
+      "title": "The Thursday Murder Club",
+      "author": "Richard Osman",
+      "owner": "Lisa",
+      "decision": "keep",
+      "rank": 3,
+      "reason": "Kept for strong recent borrowing, very good condition, and excellent lifetime borrowing.",
+      "scores": {
+        "score": 0.7543,
+        "demand": 0.8,
+        "rating": 0.6375,
+        "condition": 0.8,
+        "lifetime": 0.8305
+      }
+    },
+    {
+      "id": 19,
+      "title": "Bad Blood",
+      "author": "John Carreyrou",
+      "owner": "David",
+      "decision": "drop",
+      "rank": 18,
+      "reason": "Returned because the last patron reported a loose binding and the book is in poor condition.",
+      "scores": {
+        "score": 0.32,
+        "demand": 0.2,
+        "rating": 0.65,
+        "condition": 0.1,
+        "lifetime": 0.25
+      },
+      "email": "emails/david-bad-blood.md",
+      "email_status": "ready",
+      "email_problems": []
+    },
+    {
+      "id": 20,
+      "title": "The Guest List",
+      "author": "Lucy Foley",
+      "owner": "Anna",
+      "decision": "drop",
+      "rank": 16,
+      "reason": "Returned because recent borrowing, condition, and lifetime borrowing put it behind the kept books.",
+      "scores": {
+        "score": 0.3775,
+        "demand": 0.2,
+        "rating": 0.675,
+        "condition": 0.35,
+        "lifetime": 0.25
+      },
+      "email": "emails/anna-the-guest-list.md",
+      "email_status": "ready",
+      "email_problems": []
+    }
+  ]
+}
