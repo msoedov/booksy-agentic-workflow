@@ -119,11 +119,26 @@ The critic model does these checks on each email:
 If an email fails, the workflow rewrites it one time with the critique. If it fails again, its status is `needs_review`.
 Jev runs before the critic as a low-cost probability gate. This is the same cascade as in Q5.
 
-### No agent framework
+### No agent framework, no SDK
 
-The workflow uses only Python and the OpenAI SDK. It has two agents and one validator for each agent.
-It has approximately 500 lines of code.
+This is on purpose. The workflow is not a long chain and does not use an agent framework (LangChain, LangGraph, CrewAI)
+or a provider SDK. The two agents are plain Python functions. Each one makes a JSON call over HTTP with `httpx`,
+then a validator checks the output. The code does the retry and the fallback.
+
+The reasons:
+
+- Less abstraction. Each prompt, request and check is in this repository. You can read one run from start to end
+  in `out/run_log.jsonl`. No framework layer hides the calls or the state.
+- Lower maintenance cost. A framework changes its API frequently. Two functions and one HTTP call do not.
+- Fewer dependencies. The only runtime dependency is `httpx`.
+- The task is small. The workflow has one decision, 15 emails and one rewrite loop.
+  A graph runtime, memory or tool routing adds code and gives no value here.
+
+We wrote only the parts that we need: JSON mode, a retry on 429 and 5xx, and token and cost logging.
+The workflow has approximately 500 lines of code.
 `FakeLLM` gives scripted responses. Thus you can test the full workflow without a network, including the retry and the fallback.
+If the workflow grows to include the Q2 agents (owner replies, long-running state, human review),
+a framework with checkpoints, for example LangGraph, can be worth its cost.
 
 ### Data problems in the sample
 

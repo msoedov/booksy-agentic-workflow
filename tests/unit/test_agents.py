@@ -1,3 +1,4 @@
+import httpx
 import pytest
 from inline_snapshot import snapshot
 
@@ -61,24 +62,26 @@ def test_stray_numbers(text, expected):
         ({"answers": {}}, (None, 0.0)),
     ],
 )
-def test_jev_parse(monkeypatch, answer, expected):
-    import io
-    import json
-
+def test_jev_parse(answer, expected):
     from booksy import jev
 
-    monkeypatch.setattr(jev, "urlopen", lambda req, timeout: io.BytesIO(json.dumps(answer).encode()))
-    assert jev.breaks_rules("k", {}, {}) == expected
+    http = httpx.Client(transport=httpx.MockTransport(lambda req: httpx.Response(200, json=answer)))
+    assert jev.breaks_rules(http, {}, {}) == expected
 
 
-def test_jev_network_error(monkeypatch):
+@pytest.mark.parametrize(
+    "handler",
+    [
+        lambda req: httpx.Response(500),
+        lambda req: httpx.Response(200, text="not json"),
+        lambda req: (_ for _ in ()).throw(httpx.ConnectError("down")),
+    ],
+)
+def test_jev_failure_falls_back(handler):
     from booksy import jev
 
-    def boom(req, timeout):
-        raise OSError("down")
-
-    monkeypatch.setattr(jev, "urlopen", boom)
-    assert jev.breaks_rules("k", {}, {}) == (None, 0.0)
+    http = httpx.Client(transport=httpx.MockTransport(handler))
+    assert jev.breaks_rules(http, {}, {}) == (None, 0.0)
 
 
 @pytest.mark.parametrize(

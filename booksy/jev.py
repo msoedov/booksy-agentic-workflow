@@ -1,6 +1,6 @@
-import json
 import math
-from urllib.request import Request, urlopen
+
+import httpx
 
 ENDPOINT = "https://openrouter.ai/api/alpha/decisions"
 MODEL = "~typesafe/jev-latest"
@@ -18,15 +18,15 @@ QUESTION = {
 }
 
 
-def breaks_rules(key: str, facts: dict, email: dict, timeout: float = 20) -> tuple[float | None, float]:
+def breaks_rules(http: httpx.Client, facts: dict, email: dict) -> tuple[float | None, float]:
     """Probability the email breaks the rules, and cost in USD. None on any failure: the caller falls back."""
-    body = json.dumps({"model": MODEL, "state": {"facts": facts, "email": email}, "questions": {"breaks_rules": QUESTION}})
-    req = Request(ENDPOINT, data=body.encode(), headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+    body = {"model": MODEL, "state": {"facts": facts, "email": email}, "questions": {"breaks_rules": QUESTION}}
     try:
-        with urlopen(req, timeout=timeout) as resp:
-            out = json.loads(resp.read(65536))
+        r = http.post(ENDPOINT, json=body)
+        r.raise_for_status()
+        out = r.json()
         p = out["answers"]["breaks_rules"]["noul"]
-    except (OSError, ValueError, KeyError, TypeError):
+    except (httpx.HTTPError, ValueError, KeyError, TypeError):
         return None, 0.0
     if isinstance(p, bool) or not isinstance(p, (int, float)) or not math.isfinite(p) or not 0 <= p <= 1:
         return None, 0.0
